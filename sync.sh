@@ -12,7 +12,7 @@ sync_to_gcs() {
     local src="$1"
     local dest="$DEST/$2"
     if [ -e "$src" ]; then
-        if ! cp -r "$src" "$dest.tmp" || ! mv "$dest.tmp" "$dest"; then
+        if ! cp -R "$src" "$dest.tmp" || ! mv "$dest.tmp" "$dest"; then
             log "ERROR: Failed to sync $src to $dest"
         fi
     fi
